@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: creditrisk-ai
+    runtime: python
+    plan: free              # change to starter or higher to avoid idle spin-down
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /      # served by StaticFiles (static/index.html)
+    envVars:
+      - key: PYTHON_VERSION # Render reads this, not runtime.txt
+        value: 3.11.9

@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CreditRisk AI | Machine Learning-Based Credit Risk Assessment</title>
+    <meta
+      name="description"
+      content="Estimate loan default risk with a machine learning model."
+    />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-orbs" aria-hidden="true"><span></span><span></span></div>
+
+    <header class="nav" id="nav">
+      <a class="brand" href="#home"
+        ><img src="assets/logo.svg" alt="" width="28" height="28" /><span
+          >CreditRisk AI</span
+        ></a
+      >
+      <nav id="navLinks" class="nav-links" aria-label="Main">
+        <a href="#home">Home</a><a href="#prediction">Prediction</a
+        ><a href="#about">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button
+          class="icon-btn"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle light or dark theme"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"
+            />
+          </svg>
+        </button>
+        <button
+          class="icon-btn menu-btn"
+          id="menuBtn"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="pill">Gradient-boosted model · trained on loan histories</p>
+          <h1>Understand Your Credit Risk. Make Smarter Decisions.</h1>
+          <p class="lead">
+            Enter eleven details about a borrower and a loan. Our machine
+            learning model estimates the probability of default and tells you
+            whether it crosses the model's risk threshold.
+          </p>
+          <a class="btn btn-primary" href="#prediction"
+            >Check Your Credit Risk</a
+          >
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 320 200" class="dial">
+            <defs>
+              <linearGradient id="dialG" x1="0" x2="1">
+                <stop offset="0" stop-color="#22d3ee" />
+                <stop offset=".55" stop-color="#6366f1" />
+                <stop offset="1" stop-color="#f43f5e" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M30 170A130 130 0 0 1 290 170"
+              fill="none"
+              stroke="var(--line)"
+              stroke-width="18"
+              stroke-linecap="round"
+            />
+            <path
+              d="M30 170A130 130 0 0 1 290 170"
+              fill="none"
+              stroke="url(#dialG)"
+              stroke-width="18"
+              stroke-linecap="round"
+              opacity=".9"
+            />
+            <g class="needle">
+              <line
+                x1="160"
+                y1="170"
+                x2="160"
+                y2="62"
+                stroke="var(--text)"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <circle cx="160" cy="170" r="10" fill="var(--text)" />
+            </g>
+          </svg>
+          <div class="chip chip-a">Income</div>
+          <div class="chip chip-b">Loan grade</div>
+          <div class="chip chip-c">Credit history</div>
+        </div>
+      </section>
+
+      <section class="section" id="prediction">
+        <div class="section-head reveal">
+          <h2>Credit assessment</h2>
+          <p>
+            All fields are required. Hover or focus the <b>?</b> icons for
+            guidance.
+          </p>
+        </div>
+
+        <form id="creditForm" class="card form reveal" novalidate>
+          <fieldset>
+            <legend>About the borrower</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="person_age"
+                  >Age
+                  <i
+                    class="tip"
+                    tabindex="0"
+                    data-tip="Age in whole years (18–100)."
+                    >?</i
+                  ></label
+                >
+                <input
+                  id="person_age"
+                  name="person_age"
+                  type="number"
+                  inputmode="numeric"
+                  step="1"
+                  min="18"
+                  max="100"
+                  placeholder="e.g. 28"
+                  required
+                /><small class="error" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="person_income"
+                  >Annual income
+                  <i
+                    class="tip"
+                    tabindex="0"
+                    data-tip="Yearly income before tax, in the same currency as the loan amount."
+                    >?</i
+                  ></label
+                >
+                <input
+                  id="person_income"
+                  name="person_income"
+                  type="number"
+                  inputmode="decimal"
+                  step="any"
+                  min="1"
+                  placeholder="e.g. 55000"
+                  required
+                /><small class="error" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="person_home_ownership"
+                  >Home ownership
+                  <i
+                    class="tip"
+                    tabindex="0"
+                    data-tip="Current housing situation."
+                    >?</i
+                  ></label
+                >
+                <select
+                  id="person_home_ownership"
+                  name="person_home_ownership"
+                  required
+                >
+                  <option value="" disabled selected>Select…</option>
+                  <option>RENT</option>
+                  <option>OWN</option>
+                  <option>MORTGAGE</option>
+                  <option>OTHER</option></select
+                ><small class="error" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="person_emp_length"
+                  >Employment length (years)
+                  <i
+                    class="tip"
+                    tabindex="0"
+                    data-tip="Years in current employment. Use 0 if under one year."
+                    >?</i
+                  ></label
+                >
+                <input
+                  id="person_emp_length"
+                  name="person_emp_length"
+                  type="number"
+                  inputmode="decimal"
+                  step="any"
+                  min="0"
+                  max="80"
+                  placeholder="e.g. 4"
+                  required
+                /><small class="error" aria-live="polite"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>About the loan</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="loan_intent"
+                  >Loan purpose
+                  <i
+                    class="tip"
+                    tabindex="0"
+                    data-tip="What the loan will be used for."
+                    >?</i
+                  ></label
+                >
+                <select id="loan_intent" name="loan_intent" required>
+                  <option value="" disabled selected>Select…</option>
+                  <option value="PERSONAL">Personal</option>
+                  <option value="EDUCATION">Education</option>
+                  <option value="MEDICAL">Medical</option>
+                  <option value="VENTURE">Venture</option>
+                  <option value="HOMEIMPROVEMENT">Home improvement</option>
+                  <option value="DEBTCONSOLIDATION">
+                    Debt consolidation
+                  </option></select
+                ><small class="error" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="loan_grade"
+                  >Loan grade
+                  <i
+                    class="tip"
+                    tabindex="0"
+                    data-tip="Lender-assigned grade. A is the strongest, G the weakest."
+                    >?</i
+                  ></label
+                >
+                <select id="loan_grade" name="loan_grade" required>
+                  <option value="" disabled selected>Select…</option>
+                  <option>A</option>
+                  <option>B</option>
+                  <option>C</option>
+                  <option>D</option>
+                  <option>E</option>
+                  <option>F</option>
+                  <option>G</option></select
+                ><small class="error" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="loan_amnt"
+                  >Loan amount
+                  <i class="tip" tabindex="0" data-tip="Total amount requested."
+                    >?</i
+                  ></label
+                >
+                <input
+                  id="loan_amnt"
+                  name="loan_amnt"
+                  type="number"
+                  inputmode="decimal"
+                  step="any"
+                  min="1"
+                  placeholder="e.g. 10000"
+                  required
+                /><small class="error" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="loan_int_rate"
+                  >Interest rate (%)
+                  <i
+                    class="tip"
+                    tabindex="0"
+                    data-tip="Annual interest rate as a percentage, e.g. 11.5."
+                    >?</i
+                  ></label
+                >
+                <input
+                  id="loan_int_rate"
+                  name="loan_int_rate"
+                  type="number"
+                  inputmode="decimal"
+                  step="any"
+                  min="0"
+                  max="100"
+                  placeholder="e.g. 11.5"
+                  required
+                /><small class="error" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="loan_percent_income"
+                  >Loan as share of income
+                  <i
+                    class="tip"
+                    tabindex="0"
+                    data-tip="Loan amount ÷ annual income, written as a fraction. 0.18 means 18%."
+                    >?</i
+                  ></label
+                >
+                <input
+                  id="loan_percent_income"
+                  name="loan_percent_income"
+                  type="number"
+                  inputmode="decimal"
+                  step="any"
+                  min="0"
+                  max="5"
+                  placeholder="e.g. 0.18"
+                  required
+                /><small class="error" aria-live="polite"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Credit history</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="cb_person_default_on_file"
+                  >Previous default on file
+                  <i
+                    class="tip"
+                    tabindex="0"
+                    data-tip="Has the borrower ever defaulted according to the credit bureau?"
+                    >?</i
+                  ></label
+                >
+                <select
+                  id="cb_person_default_on_file"
+                  name="cb_person_default_on_file"
+                  required
+                >
+                  <option value="" disabled selected>Select…</option>
+                  <option value="N">No (N)</option>
+                  <option value="Y">Yes (Y)</option></select
+                ><small class="error" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="cb_person_cred_hist_length"
+                  >Credit history length (years)
+                  <i
+                    class="tip"
+                    tabindex="0"
+                    data-tip="How many years the borrower has had a credit history."
+                    >?</i
+                  ></label
+                >
+                <input
+                  id="cb_person_cred_hist_length"
+                  name="cb_person_cred_hist_length"
+                  type="number"
+                  inputmode="numeric"
+                  step="1"
+                  min="0"
+                  max="80"
+                  placeholder="e.g. 6"
+                  required
+                /><small class="error" aria-live="polite"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="submitBtn" type="submit">
+              <span class="spinner" aria-hidden="true"></span
+              ><span class="label">Check risk</span>
+            </button>
+            <button class="btn btn-ghost" id="resetBtn" type="button">
+              Reset form
+            </button>
+          </div>
+          <p class="form-msg" id="formMsg" role="alert" hidden></p>
+        </form>
+
+        <div id="resultWrap" class="result-wrap" aria-live="polite" hidden>
+          <div class="card skeleton" id="skeleton" hidden>
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+          <div class="card result" id="result" hidden>
+            <div class="gauge-box">
+              <svg
+                viewBox="0 0 320 190"
+                class="gauge"
+                role="img"
+                aria-label="Default probability gauge"
+              >
+                <defs>
+                  <linearGradient id="gaugeG" x1="0" x2="1">
+                    <stop offset="0" stop-color="#22d3ee" />
+                    <stop offset=".6" stop-color="#6366f1" />
+                    <stop offset="1" stop-color="#f43f5e" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M30 170A130 130 0 0 1 290 170"
+                  fill="none"
+                  stroke="var(--line)"
+                  stroke-width="18"
+                  stroke-linecap="round"
+                />
+                <path
+                  id="gaugeArc"
+                  d="M30 170A130 130 0 0 1 290 170"
+                  fill="none"
+                  stroke="url(#gaugeG)"
+                  stroke-width="18"
+                  stroke-linecap="round"
+                  pathLength="100"
+                  stroke-dasharray="100"
+                  stroke-dashoffset="100"
+                />
+                <line
+                  id="thresholdTick"
+                  stroke="var(--text)"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <div class="gauge-value">
+                <strong id="probValue">0.0%</strong
+                ><span>estimated default probability</span>
+              </div>
+            </div>
+            <div class="result-body">
+              <span class="badge" id="riskBadge"></span>
+              <dl class="stats">
+                <div>
+                  <dt>Default probability</dt>
+                  <dd id="probStat"></dd>
+                </div>
+                <div>
+                  <dt>Model threshold</dt>
+                  <dd id="thresholdStat"></dd>
+                </div>
+              </dl>
+              <p id="explanation"></p>
+              <p class="disclaimer">
+                This is a model estimate based on past patterns. It is not a
+                guaranteed outcome or financial advice.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about" id="about">
+        <div class="section-head reveal"><h2>About this project</h2></div>
+        <div class="about-grid">
+          <article class="card reveal">
+            <h3>The model</h3>
+            <p>
+              A gradient-boosted classifier (XGBoost with scikit-learn
+              preprocessing) trained on historical loan data to estimate the
+              probability that a loan defaults.
+            </p>
+          </article>
+          <article class="card reveal">
+            <h3>The threshold</h3>
+            <p>
+              The model outputs a probability. A tuned threshold turns it into a
+              label: at or above it, the loan is flagged High Risk; below it,
+              Low Risk.
+            </p>
+          </article>
+          <article class="card reveal">
+            <h3>The stack</h3>
+            <p>
+              FastAPI serves the prediction endpoint and this page. The
+              interface is plain HTML, CSS and JavaScript calling
+              <code>POST /predict</code>.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <b>CreditRisk AI | Machine Learning-Based Credit Risk Assessment</b>
+      </p>
+
+      <p>
+        An educational Machine Learning project. Predictions are estimates, not
+        financial advice.
+      </p>
+
+      <p class="creator-credit">
+        Created &amp; Developed by <strong>Satwik Panthri</strong>
+      </p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
